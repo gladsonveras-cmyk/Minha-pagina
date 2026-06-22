@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Colorindo a Palavra – Desenhos Bíblicos para Colorir</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #FDF6EC;
+      --gold:     #C9943A;
+      --gold-lt:  #F0D9A8;
+      --brown:    #5C3D1E;
+      --sage:     #7A9E7E;
+      --ink:      #2B1F14;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, #f5e6c8 0%, var(--cream) 70%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(201,148,58,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(122,158,126,0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.1;
+      color: var(--brown);
+      max-width: 700px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: #7a6040;
+      max-width: 500px;
+      line-height: 1.7;
+      margin: 20px auto 0;
+    }
+
+    .book-visual {
+      margin: 48px auto 48px;
+      width: clamp(220px, 55vw, 360px);
+      aspect-ratio: 3/4;
+      position: relative;
+    }
+
+    .book-visual svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 16px 40px rgba(92,61,30,0.18));
+    }
+
+    .cta-hero {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 18px 44px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.15s;
+      margin-bottom: 14px;
+    }
+
+    .cta-hero:hover { background: var(--brown); transform: translateY(-2px); }
+
+    .price-tag {
+      font-size: 0.85rem;
+      color: #9c7a4a;
+      letter-spacing: 0.3px;
+    }
+
+    .price-tag strong {
+      font-size: 1.25rem;
+      color: var(--brown);
+      font-weight: 700;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    /* ── PREVIEW DOS PERSONAGENS ── */
+    .preview { background: var(--white); }
+
+    .chars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px;
+      margin-top: 44px;
+    }
+
+    .char-card {
+      background: var(--cream);
+      border: 1.5px solid var(--gold-lt);
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+
+    .char-card .icon { font-size: 1.6rem; margin-bottom: 8px; }
+
+    .char-card p {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brown);
+      line-height: 1.3;
+    }
+
+    .char-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: #9c7a4a;
+      margin-top: 3px;
+      font-weight: 400;
+    }
+
+    /* ── VERSÍCULOS ── */
+    .verses { background: var(--cream); }
+
+    .verse-list {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .verse-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 22px 22px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .verse-card .ref {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .verse-card p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--brown);
+      line-height: 1.6;
+    }
+
+    /* ── WHAT'S INSIDE ── */
+    .inside { background: var(--white); }
+
+    .inside-list {
+      list-style: none;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .inside-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 22px;
+      background: var(--cream);
+      border-radius: 12px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .inside-list li .num {
+      font-size: 1.5rem;
+      line-height: 1;
+      min-width: 28px;
+    }
+
+    .inside-list li .text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .inside-list li .text span {
+      font-size: 0.85rem;
+      color: #9c7a4a;
+      line-height: 1.5;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--brown); color: var(--cream); }
+    .testimonials h2 { color: var(--gold-lt); }
+    .testimonials .section-label { color: var(--gold); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .testi-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,148,58,0.25);
+      border-radius: 14px;
+      padding: 28px 26px;
+    }
+
+    .testi-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #e8d5b0;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testi-author {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: radial-gradient(ellipse at 50% 0%, #f5e6c8 0%, var(--cream) 80%);
+      text-align: center;
+    }
+
+    .cta-section h2 { margin-bottom: 12px; }
+
+    .cta-section p {
+      color: #7a6040;
+      font-size: 1rem;
+      max-width: 420px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .guarantee {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: #9c7a4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .guarantee::before { content: '🔒'; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: #6b5840;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      .book-visual { width: 75vw; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero > * { animation: fadeUp 0.7s ease both; }
+    .hero .eyebrow     { animation-delay: 0.05s; }
+    .hero h1           { animation-delay: 0.15s; }
+    .hero .hero-sub    { animation-delay: 0.25s; }
+    .hero .book-visual { animation-delay: 0.35s; }
+    .hero .cta-hero    { animation-delay: 0.45s; }
+    .hero .price-tag   { animation-delay: 0.50s; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <p class="eyebrow">30 Desenhos · PDF para Imprimir · Acesso Imediato</p>
+  <h1>Colorindo<br/><em>a Palavra</em></h1>
+  <p class="hero-sub">
+    Desenhos bíblicos para colorir com versículos — para crianças aprenderem sobre Deus enquanto se divertem. Pronto para imprimir em casa!
+  </p>
+
+  <div class="book-visual">
+    <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="10" width="260" height="370" rx="10" fill="#5C3D1E"/>
+      <rect x="28" y="18" width="244" height="354" rx="8" fill="#7A5030"/>
+      <rect x="36" y="26" width="228" height="338" rx="6" fill="none" stroke="#C9943A" stroke-width="1.5"/>
+      <rect x="138" y="70" width="24" height="80" rx="4" fill="#C9943A"/>
+      <rect x="110" y="98" width="80" height="24" rx="4" fill="#C9943A"/>
+      <!-- cordeiro -->
+      <ellipse cx="150" cy="195" rx="28" ry="20" fill="none" stroke="#F0D9A8" stroke-width="1.5"/>
+      <circle cx="150" cy="175" r="12" fill="none" stroke="#F0D9A8" stroke-width="1.5"/>
+      <line x1="138" y1="215" x2="135" y2="232" stroke="#F0D9A8" stroke-width="1.5"/>
+      <line x1="162" y1="215" x2="165" y2="232" stroke="#F0D9A8" stroke-width="1.5"/>
+      <!-- estrelas -->
+      <circle cx="90" cy="50" r="2.5" fill="#F0D9A8" opacity="0.5"/>
+      <circle cx="210" cy="55" r="2.5" fill="#F0D9A8" opacity="0.5"/>
+      <circle cx="70"  cy="80" r="1.5" fill="#F0D9A8" opacity="0.4"/>
+      <circle cx="230" cy="90" r="1.5" fill="#F0D9A8" opacity="0.4"/>
+      <text x="150" y="268" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#F0D9A8" text-anchor="middle">Colorindo</text>
+      <text x="150" y="288" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#C9943A" text-anchor="middle">a Palavra</text>
+      <line x1="80" y1="310" x2="220" y2="310" stroke="#C9943A" stroke-width="0.8" opacity="0.5"/>
+      <line x1="100" y1="322" x2="200" y2="322" stroke="#C9943A" stroke-width="0.8" opacity="0.3"/>
+      <rect x="20" y="10" width="18" height="370" rx="6" fill="#3D2510"/>
+      <line x1="29" y1="10" x2="29" y2="380" stroke="#C9943A" stroke-width="0.7" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <a href="https://pay.cakto.com.br/dog5xmt_936526" class="cta-hero">Quero meu PDF agora →</a>
+  <p class="price-tag">Por apenas <strong>R$ 10,00</strong> · acesso imediato após o pagamento</p>
+</section>
+
+<!-- ══════════ PERSONAGENS / HISTÓRIAS ══════════ -->
+<section class="preview">
+  <div class="container">
+    <p class="section-label">O que tem dentro</p>
+    <h2>30 desenhos com histórias e heróis da Bíblia</h2>
+    <div class="chars-grid">
+      <div class="char-card"><div class="icon">👶</div><p>Moisés</p><span>no cesto no rio</span></div>
+      <div class="char-card"><div class="icon">🦁</div><p>Daniel</p><span>na cova dos leões</span></div>
+      <div class="char-card"><div class="icon">🪨</div><p>Davi e Golias</p><span>com funda e pedras</span></div>
+      <div class="char-card"><div class="icon">🐑</div><p>Jesus</p><span>o Bom Pastor</span></div>
+      <div class="char-card"><div class="icon">⚓</div><p>Noé</p><span>construindo a arca</span></div>
+      <div class="char-card"><div class="icon">🌾</div><p>Rute</p><span>colhendo no campo</span></div>
+      <div class="char-card"><div class="icon">🕯️</div><p>Samuel</p><span>ouvindo a Deus</span></div>
+      <div class="char-card"><div class="icon">🌟</div><p>Isaac</p><span>filho da promessa</span></div>
+      <div class="char-card"><div class="icon">🚪</div><p>Rodé</p><span>abrindo a porta</span></div>
+      <div class="char-card"><div class="icon">🎵</div><p>Davi jovem</p><span>tocando harpa</span></div>
+      <div class="char-card"><div class="icon">👑</div><p>Josías</p><span>rei e leitor da Bíblia</span></div>
+      <div class="char-card"><div class="icon">🛡️</div><p>Arão</p><span>servo fiel</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VERSÍCULOS ══════════ -->
+<section class="verses">
+  <div class="container">
+    <p class="section-label">Versículos incluídos</p>
+    <h2>Cada desenho traz uma promessa de Deus</h2>
+    <div class="verse-list">
+      <div class="verse-card">
+        <p class="ref">Salmo 121:1</p>
+        <p>Elevo os meus olhos para o monte, de onde me virá o meu socorro.</p>
+      </div>
+      <div class="verse-card">
+        <p class="ref">João 3:16</p>
+        <p>Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito.</p>
+      </div>
+      <div class="verse-card">
+        <p class="ref">Josué 1:9</p>
+        <p>Seja forte e corajoso! O Senhor está com você.</p>
+      </div>
+      <div class="verse-card">
+        <p class="ref">Romanos 8:31</p>
+        <p>Se Deus é por nós, quem será contra nós?</p>
+      </div>
+      <div class="verse-card">
+        <p class="ref">Romanos 10:17</p>
+        <p>Mas a fé vem pelo ouvir, e o ouvir pela Palavra de Deus.</p>
+      </div>
+      <div class="verse-card">
+        <p class="ref">Efésios 4:32</p>
+        <p>Sejam bondosos uns com os outros, prestativos e perdoadores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ O QUE VEM DENTRO ══════════ -->
+<section class="inside">
+  <div class="container">
+    <p class="section-label">Detalhes do produto</p>
+    <h2>Tudo que você recebe no PDF</h2>
+    <ul class="inside-list">
+      <li>
+        <span class="num">🎨</span>
+        <div class="text">
+          <strong>30 desenhos para colorir</strong>
+          <span>Histórias do Antigo e Novo Testamento com traços fofinhos e bem definidos, perfeitos para crianças.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">📖</span>
+        <div class="text">
+          <strong>Versículos bíblicos em cada página</strong>
+          <span>As crianças memorizam a Palavra enquanto colorem — aprendizado natural e divertido.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">🖨️</span>
+        <div class="text">
+          <strong>Pronto para imprimir</strong>
+          <span>Formato A4, alta resolução. Imprime em qualquer impressora doméstica, quantas vezes quiser.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">⚡</span>
+        <div class="text">
+          <strong>Acesso imediato</strong>
+          <span>Após o pagamento você baixa na hora. Sem espera, sem entrega — use hoje mesmo!</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ DEPOIMENTOS ══════════ -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label">O que dizem</p>
+    <h2>Quem já coloriu, amou</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Usei na escola dominical e as crianças ficaram encantadas! Os desenhos são lindos e os versículos ajudam muito no aprendizado."</p>
+        <p class="testi-author">— Ana Paula, professora</p>
+      </div>
+      <div class="testi-card">
+        <p>"Comprei para minha filha de 6 anos e ela pediu para colorir todos os dias. Uma forma linda de aproximar ela da Palavra de Deus."</p>
+        <p class="testi-author">— Fernanda, mãe</p>
+      </div>
+      <div class="testi-card">
+        <p>"Excelente qualidade dos traços e muito fácil de imprimir. Já indiquei para outras mães do nosso grupo de oração."</p>
+        <p class="testi-author">— Graciele, líder de célula</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section class="cta-section" id="comprar">
+  <div class="container">
+    <p class="section-label">Garanta o seu</p>
+    <h2>Leve a Palavra para a mesa de colorir</h2>
+    <p>30 desenhos bíblicos com versículos, prontos para imprimir em casa. Acesso imediato após o pagamento.</p>
+    <a href="https://pay.cakto.com.br/dog5xmt_936526" class="cta-hero">Comprar por R$ 10,00 →</a>
+    <p class="guarantee">Pagamento seguro · PDF enviado na hora</p>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p>Feito com 🤍 e fé · <span>Colorindo a Palavra</span></p>
+</footer>
+
+</body>
+</html>
